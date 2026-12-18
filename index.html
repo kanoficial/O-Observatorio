@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#11110f">
+<title>O OBSERVATÓRIO — Centro de Registros Incomuns</title>
+<style>
+:root{--bg:#11110f;--panel:#1b1b18;--paper:#d9d2c2;--ink:#24221d;--muted:#a7a08f;--red:#a4473e;--line:#3a3831;--gold:#c2a875}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:#e4dece;font-family:Georgia,serif}
+header{padding:20px 6vw;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:18px;background:#151512}
+.brand{font-size:16px;letter-spacing:4px;font-weight:bold}.brand small{display:block;font:9px Arial,sans-serif;color:var(--muted);letter-spacing:2px;margin-top:5px}
+.status{font:10px Arial,sans-serif;letter-spacing:2px;color:#c58c7f}
+main{max-width:1050px;margin:auto;padding:42px 22px 70px}
+.hero{border:1px solid var(--line);padding:34px;background:linear-gradient(115deg,#24231e,#171714 70%);position:relative}
+.kicker{font:10px Arial,sans-serif;letter-spacing:3px;color:var(--gold)}
+h1{font-size:clamp(35px,7vw,64px);font-weight:normal;margin:14px 0 8px;line-height:1}
+.hero p{color:#b9b2a2;line-height:1.7;max-width:650px}
+.stamp{position:absolute;right:30px;top:35px;border:1px solid var(--red);color:#c8796d;padding:8px 11px;font:10px Arial,sans-serif;letter-spacing:2px;transform:rotate(5deg)}
+nav{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 35px}
+nav button,.action{background:#24241f;border:1px solid #49463d;color:#e4dece;padding:11px 15px;font:13px Georgia,serif;cursor:pointer}
+nav button.active,nav button:hover,.action:hover{background:#713b34;border-color:#a65d52}
+.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding-bottom:10px;margin:25px 0 16px}
+.section-title h2{font-weight:normal;font-size:24px;margin:0}.section-title span{font:10px Arial,sans-serif;color:var(--muted);letter-spacing:1px}
+.case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.case{background:var(--panel);border:1px solid var(--line);padding:18px;min-height:190px;display:flex;flex-direction:column}
+.case .num{font:10px Arial,sans-serif;color:var(--red);letter-spacing:2px}.case h3{font-size:20px;font-weight:normal;margin:12px 0 8px}.case p{font-size:13px;color:#aaa393;line-height:1.55;flex:1}
+.paper{background:var(--paper);color:var(--ink);padding:25px 28px;box-shadow:5px 6px 0 #0005;max-width:760px}
+.paper .meta{font:10px Arial,sans-serif;letter-spacing:1.5px;color:#716958;border-bottom:1px solid #b7ad98;padding-bottom:10px}
+.paper h2{font-size:27px;font-weight:normal;margin:20px 0 12px}.paper p{line-height:1.7}
+.hidden{display:none!important}
+.clue{background:#201f1a;border-left:3px solid var(--gold);padding:14px 17px;margin:14px 0;color:#c9c1b0;line-height:1.6}
+input{background:#11110f;border:1px solid #5b5548;color:#eee6d5;padding:12px;font:16px Georgia,serif;width:150px;text-transform:uppercase}
+.feedback{min-height:25px;color:var(--gold);font-size:13px;margin-top:10px}
+footer{border-top:1px solid var(--line);padding:22px 6vw;color:#777365;font:10px Arial,sans-serif;letter-spacing:1px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+@media(max-width:700px){.case-grid{grid-template-columns:1fr}.stamp{position:static;display:inline-block;margin-top:14px}.hero{padding:24px}.section-title{align-items:start;flex-direction:column}}
+</style>
+</head>
+<body>
+<header><div class="brand">O OBSERVATÓRIO<small>CENTRO DE REGISTROS INCOMUNS</small></div><div class="status">● SISTEMA OPERACIONAL</div></header>
+<main>
+<section class="hero"><div class="kicker">PORTAL DE CONSULTA · ACESSO PÚBLICO</div><h1>Nem tudo deve<br>ser encontrado.</h1><p>Um catálogo de ocorrências, relatos e documentos esquecidos. Explore os registros disponíveis. Algumas informações só aparecem para quem presta atenção.</p><div class="stamp">USO INTERNO</div></section>
+<nav><button class="active" onclick="showTab('inicio',this)">Início</button><button onclick="showTab('casos',this)">Registros</button><button onclick="showTab('documentos',this)">Documentos</button><button onclick="showTab('terminal',this)">Terminal</button></nav>
+<section id="inicio"><div class="section-title"><h2>Últimos registros</h2><span>ATUALIZAÇÃO: 03:17</span></div><div class="case-grid">
+<article class="case"><div class="num">REGISTRO 014</div><h3>A Estação Vazia</h3><p>Uma estação desativada continua anunciando chegadas durante a madrugada.</p><button class="action" onclick="openRecord('014')">Consultar registro</button></article>
+<article class="case"><div class="num">REGISTRO 021</div><h3>O Sinal</h3><p>Uma transmissão de rádio repete coordenadas que não existem nos mapas.</p><button class="action" onclick="openRecord('021')">Consultar registro</button></article>
+<article class="case"><div class="num">REGISTRO 032</div><h3>Quarto 09</h3><p>O livro de hóspedes registra alguém que nunca fez check-in.</p><button class="action" onclick="openRecord('032')">Consultar registro</button></article>
+</div><div class="clue">Aviso do arquivo: alguns registros estão incompletos. Consulte os documentos relacionados antes de tirar conclusões.</div></section>
+<section id="casos" class="hidden"><div class="section-title"><h2>Catálogo de ocorrências</h2><span>3 ITENS LOCALIZADOS</span></div><div class="case-grid">
+<article class="case"><div class="num">014 · ÁUDIO / LOCAL</div><h3>A Estação Vazia</h3><p>Relato de anúncios em uma estação sem energia.</p><button class="action" onclick="openRecord('014')">Abrir pasta</button></article>
+<article class="case"><div class="num">021 · RADIOFREQUÊNCIA</div><h3>O Sinal</h3><p>Transcrição parcial de uma frequência desconhecida.</p><button class="action" onclick="openRecord('021')">Abrir pasta</button></article>
+<article class="case"><div class="num">032 · TESTEMUNHO</div><h3>Quarto 09</h3><p>Depoimento de um funcionário do antigo hotel.</p><button class="action" onclick="openRecord('032')">Abrir pasta</button></article>
+</div></section>
+<section id="documentos" class="hidden"><div class="section-title"><h2>Documento recuperado</h2><span>FRAGMENTO 01</span></div><div class="paper"><div class="meta">CIRCULAR INTERNA · CÓPIA PARCIAL · SEM ASSINATURA</div><h2>Sobre os horários</h2><p>Todos os funcionários devem encerrar a consulta aos registros antes das 03:17.</p><p>Se o relógio do corredor estiver parado, não tente acertá-lo. Registre o horário observado e deixe a sala pela entrada principal.</p><p>Uma anotação foi encontrada no rodapé: <strong>“A sequência começa onde o minuto termina.”</strong></p></div></section>
+<section id="terminal" class="hidden"><div class="section-title"><h2>Terminal de consulta</h2><span>ACESSO LIMITADO</span></div><div class="paper"><div class="meta">INTERFACE DE ARQUIVO · CAMPO DE VALIDAÇÃO</div><h2>Insira o código</h2><p>Uma sequência de três números foi mencionada em um documento recuperado. Descubra o código para liberar a nota adicional.</p><input id="code" maxlength="3" placeholder="___" aria-label="Código de três números"><button class="action" onclick="checkCode()">Validar</button><div id="feedback" class="feedback" aria-live="polite"></div><div id="secret" class="hidden"><hr><p><strong>NOTA LIBERADA:</strong> O registro 021 não começou com a transmissão. A primeira ocorrência foi anotada às 03:17, no livro do Quarto 09.</p></div></div></section>
+<section id="detail" class="hidden"><div class="section-title"><h2 id="detailTitle">Registro</h2><span id="detailMeta"></span></div><div class="paper"><div class="meta">DOSSIÊ DE CONSULTA · OBSERVATÓRIO</div><h2 id="detailHeading"></h2><p id="detailText"></p><p id="detailExtra"></p><button class="action" onclick="showTab('casos',document.querySelectorAll('nav button')[1])">Voltar ao catálogo</button></div></section>
+</main><footer><span>O OBSERVATÓRIO · PROJETO INTERATIVO</span><span>NENHUM REGISTRO É GARANTIA DE VERDADE</span></footer>
+<script>
+const records={
+'014':{title:'A Estação Vazia',meta:'REGISTRO 014 · LOCAL',text:'O vigia noturno afirma ouvir o alto-falante anunciar o trem das 03:17. A estação está desativada há onze anos e não recebe energia desde então.',extra:'No banco da plataforma foi encontrado um bilhete sem destino. No verso, há apenas o número 021.'},
+'021':{title:'O Sinal',meta:'REGISTRO 021 · ÁUDIO',text:'A gravação contém uma sequência de ruídos e uma voz que repete: “confira o quarto antes da última chamada”. A origem da transmissão não foi identificada.',extra:'A etiqueta da fita está marcada com o número 032.'},
+'032':{title:'Quarto 09',meta:'REGISTRO 032 · DEPOIMENTO',text:'Um funcionário relata que a chave do quarto 09 era devolvida todas as manhãs, embora o quarto estivesse lacrado e sem hóspedes registrados.',extra:'Na margem do livro de hóspedes aparece uma anotação: 03:17.'}
+};
+function showTab(id,btn){document.querySelectorAll('main>section').forEach(s=>s.classList.add('hidden'));document.getElementById(id).classList.remove('hidden');document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));if(btn)btn.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function openRecord(id){const r=records[id];document.getElementById('detailTitle').textContent=r.title;document.getElementById('detailMeta').textContent=r.meta;document.getElementById('detailHeading').textContent=r.title;document.getElementById('detailText').textContent=r.text;document.getElementById('detailExtra').textContent=r.extra;showTab('detail',null)}
+function checkCode(){const v=document.getElementById('code').value.trim();const f=document.getElementById('feedback');if(v==='317'){document.getElementById('secret').classList.remove('hidden');f.textContent='Código aceito. Nota adicional desbloqueada.'}else{f.textContent='Código inválido. Releia os documentos disponíveis.'}}
+</script>
+</body></html>
